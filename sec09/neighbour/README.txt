@@ -12,3 +12,5 @@ Separations (one file per ink per location, black = ink):
   SEC09_neighbour_FRONT_sep_white.svg / SEC09_neighbour_FRONT_sep_orange.svg
 Mockups: mockup_front.png, mockup_back.png
 Source: generated from editable code; happy to adjust sizes, colours or garment.
+
+Vector PDF copies of every SVG (same paths, same size, no fonts, no raster) are included as .pdf next to each .svg.
