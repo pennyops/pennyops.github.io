@@ -11,4 +11,4 @@ Separations (one file per ink per location, black = ink):
   SEC09_torso_BACK_sep_white.svg / SEC09_torso_BACK_sep_orange.svg
   SEC09_torso_FRONT_sep_white.svg / SEC09_torso_FRONT_sep_orange.svg
 Mockups: mockup_front.png, mockup_back.png
-Source: generated from editable code (torso.py); happy to adjust sizes, colours or garment.
+Source: generated from editable code; happy to adjust sizes, colours or garment.
