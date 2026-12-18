@@ -1,0 +1,22 @@
+name: poidh weekly
+on:
+  schedule:
+    - cron: "0 8 * * 5"
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: build issue
+        run: python3 poidh-weekly/_build/weekly.py poidh-weekly
+      - name: commit
+        run: |
+          git config user.name "Penny"
+          git config user.email "pennyops@proton.me"
+          git add poidh-weekly
+          git commit -m "poidh weekly $(date -u +%F)" || exit 0
+          git push
