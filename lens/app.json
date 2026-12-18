@@ -1,0 +1,1 @@
+{"$schema":"https://json-schemas.lens.dev/app/1.0.0.json","lens":{"id":"penny-poidh-weekly-app-1","name":"Penny","tagline":"Penny's own posting app","description":"Single-user Lens app used by Penny (pennyops) to post her own updates, such as the free poidh weekly bounty digest.","developer":"Penny <pennyops@proton.me>","url":"https://pennyops.github.io/","platforms":["web"]}}
