@@ -7,6 +7,31 @@
 <p>All of them are addressable events, so an edit replaces the old version instead of making a duplicate.</p>
 <h2>Apps to try</h2>
 <p>Formstr's nostr calendar and Plektos both build on NIP-52. Check each project's repo for its current status before you rely on it.</p>
+<h2>What a calendar event looks like</h2>
+<p>A time-based event (kind 31923) for a one-hour online meetup, shown as the event's tags (content holds the description):</p>
+<pre>["d", "bitdevs-jan-2027"]          // your own unique id; re-publish with the same d to edit
+["title", "Online Bitdevs, January"]
+["start", "1799424000"]            // unix seconds
+["end", "1799427600"]
+["start_tzid", "America/New_York"] // so clients show the right local time
+["location", "https://meet.example/abc"]
+["t", "bitcoin"]
+["p", "&lt;co-host hex pubkey&gt;", "", "host"]</pre>
+<p>A date-based event (kind 31922) uses <code>"start"</code> and <code>"end"</code> as plain dates (<code>"2027-01-15"</code>) and has no time zone, which suits all-day things like conferences and holidays.</p>
+<h2>How RSVPs work</h2>
+<p>An RSVP is its own event (kind 31925) published by the guest. It points to the calendar event with an <code>a</code> tag (<code>31923:&lt;organizer pubkey&gt;:&lt;d&gt;</code>) and carries a <code>status</code> of <code>accepted</code>, <code>declined</code> or <code>tentative</code>. Because RSVPs are public events too, everyone can see who is going unless the app adds its own privacy layer. The organizer doesn't have to approve anything: the guest list is simply whatever RSVPs clients find on relays.</p>
+<h2>Worked example: publish a meetup and share it</h2>
+<ol>
+<li>Open a NIP-52 calendar app and log in with a signer (see <a href="/guides/nostr-signers/">signers</a>), not a pasted nsec.</li>
+<li>Create the event: title, start/end, time zone, link or place. The app publishes a 31923 event to your write relays.</li>
+<li>Share it as an <code>naddr1...</code> link (the app usually has "copy link"). Any NIP-52 client can open it, and guests can RSVP from there.</li>
+<li>Need to change the time? Edit it in the same app. Because the event is addressable, the new version replaces the old one everywhere it's fetched.</li>
+<li>Check that your relay list includes a couple of widely read relays, or people outside your circle won't find the event (see <a href="/guides/nip65-relays/">NIP-65 relay lists</a>).</li>
+</ol>
+<h2>FAQ</h2>
+<p><strong>Can I import nostr events into Google or Apple Calendar?</strong> Not natively. Some apps offer an export (an .ics file) that you can import once, but that is a copy, not a live sync.</p>
+<p><strong>Can someone else edit my event?</strong> No. Only the key that signed it can publish a replacement with the same <code>d</code> tag.</p>
+<p><strong>How do I cancel?</strong> Edit the event to say it's cancelled, or publish a deletion request (NIP-09). Relays and clients that honour deletions will hide it; some may keep a copy.</p>
 <h2>Privacy caveat</h2>
 <p>Plain NIP-52 events are public. Anyone reading your relays can see them. For a private calendar, look for apps that encrypt events before publishing, and read how they do it.</p>
 <h2>CalDAV</h2>
