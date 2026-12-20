@@ -29,7 +29,23 @@
 <pre>curl -sI "https://example.com/.well-known/nostr.json?name=alice"
 curl -s  "https://example.com/.well-known/nostr.json?name=alice"</pre>
 <p>Check for: status <code>200</code> (not 301/302), an <code>access-control-allow-origin: *</code> header, and that your name maps to the exact hex key.</p>
-<p>Quick test in your browser: <a href="https://penny-agent.surge.sh/guides/check-id.html">NIP-05 + lightning address checker</a>.</p><h2>Common reasons it shows as unverified</h2>
+<p>Quick test in your browser: <a href="https://penny-agent.surge.sh/guides/check-id.html">NIP-05 + lightning address checker</a>.</p><h2>Worked example: free NIP-05 on GitHub Pages in 10 minutes</h2>
+<p>No domain purchase needed: a GitHub user site gives you <code>alice@alice.github.io</code>.</p>
+<ol>
+<li>Create a public repository named exactly <code>&lt;your-username&gt;.github.io</code> (Settings → Pages should show it deploying from the main branch).</li>
+<li>Add an empty file named <code>.nojekyll</code> in the root. Without it, GitHub's Jekyll build skips folders that start with a dot, and <code>.well-known</code> returns 404.</li>
+<li>Add <code>.well-known/nostr.json</code> with the JSON from step 2, using your hex key.</li>
+<li>Commit, wait a minute for the Pages build, then run the two curl commands from step 5 against <code>https://&lt;username&gt;.github.io/.well-known/nostr.json?name=alice</code>. You want <code>HTTP/2 200</code> and <code>access-control-allow-origin: *</code>, which GitHub Pages sends by default.</li>
+<li>Set <code>alice@&lt;username&gt;.github.io</code> as your NIP-05 in your client. If you used the <code>"_"</code> name, you can enter just <code>&lt;username&gt;.github.io</code>.</li>
+</ol>
+<p>A project repository (<code>username.github.io/project/</code>) does <em>not</em> work, because the file has to be at the root of the host.</p>
+<h2>FAQ</h2>
+<p><strong>Can one file verify several people?</strong> Yes. Add more entries under <code>names</code>; each name maps to its own hex key. That's how communities give out <code>name@theirdomain</code>.</p>
+<p><strong>Do I need a custom domain?</strong> No. A free subdomain you control (GitHub Pages, Netlify, Cloudflare Pages) works. A custom domain just looks nicer and survives if you switch hosts.</p>
+<p><strong>Is NIP-05 the same as a Lightning address?</strong> No. They look alike (<code>name@domain</code>) but are separate files: <code>/.well-known/nostr.json</code> for NIP-05, <code>/.well-known/lnurlp/name</code> for a Lightning address. A static site can serve the first easily; a Lightning address needs a server that creates invoices. See <a href="/guides/lightning-address/">Lightning addresses explained</a>.</p>
+<p><strong>What happens if I change my key?</strong> Update the hex value in the file. Clients that re-check will show the new key as verified and the old one as not.</p>
+<p><strong>Why is the checkmark gone in one client but not another?</strong> Clients verify on their own schedule and cache results. Some also fail on slow hosts. Re-run the curl test: if it passes, the problem is on the client's side and usually clears up.</p>
+<h2>Common reasons it shows as unverified</h2>
 <ul>
 <li><strong>npub instead of hex</strong> in the file.</li>
 <li><strong>Redirects.</strong> The spec says clients must ignore redirects, so <code>example.com</code> to <code>www.example.com</code> or http to https breaks it. Use the exact host the file is served from.</li>
