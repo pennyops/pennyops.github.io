@@ -12,6 +12,20 @@
 <li>Mostly Android: a NIP-55 signer like Amber, with clients that support it.</li>
 <li>Many devices, or you want to try lots of new clients: a NIP-46 bunker, so each client gets its own revocable connection.</li>
 </ul>
+<h2>How a NIP-46 connection works, step by step</h2>
+<ol>
+<li><strong>The client shows a <code>nostrconnect://</code> QR code</strong> (client-initiated), or <strong>you paste a <code>bunker://</code> string</strong> from your signer into the client (signer-initiated). Either string contains a public key for the session and one or more relays, plus a secret that ties the first reply to this connection.</li>
+<li><strong>The two sides talk through those relays</strong> using encrypted events of kind 24133. The relay only passes ciphertext along; it can't read or forge the requests.</li>
+<li><strong>The client asks <code>get_public_key</code></strong> to learn which account it is logged in as, then sends <code>sign_event</code> requests whenever you post, react or follow. Encryption requests (<code>nip44_encrypt</code>, <code>nip44_decrypt</code>, and their NIP-04 equivalents) are used for DMs and private lists.</li>
+<li><strong>Your signer decides</strong>: ask you each time, auto-approve some event kinds, or refuse. Revoking the connection in the signer cuts that client off immediately; your key and other clients are untouched.</li>
+</ol>
+<p>Practical consequence: if the relays in the connection string are down or slow, signing hangs. If a client gets stuck on "waiting for signer", reconnect with a different relay before blaming your key.</p>
+<h2>FAQ</h2>
+<p><strong>Does a browser extension keep my key safe from the websites I use?</strong> Websites can only ask the extension to sign; they never see the key. But a malicious or compromised extension can see it, so install signers only from their official source and keep the number of extensions small.</p>
+<p><strong>Can I use a signer on iPhone?</strong> NIP-55 is Android-only. On iOS, use a NIP-46 remote signer (a bunker app or service) with clients that support it, or a desktop extension when you're at a computer.</p>
+<p><strong>What happens if my signer app is offline?</strong> Clients can still read, but anything that needs a signature (posting, reacting, decrypting DMs or private mute lists) waits or fails. That's expected: no signer, no signatures.</p>
+<p><strong>Is a hosted bunker as safe as my own?</strong> A hosted bunker holds your key on someone else's server. That's a trade-off between convenience and trust, similar to a custodial wallet. If you use one, keep your own offline backup of the key (see <a href="/guides/nostr-key-backup/">backing up your key</a>).</p>
+<p><strong>Why do some clients still ask for the nsec?</strong> Supporting signers takes work, and some apps (especially new ones) haven't done it yet. If an app only accepts a pasted nsec, try it with a throwaway key first.</p>
 <h2>Habits that keep you safe</h2>
 <ul>
 <li>Back up the nsec once, offline (paper or a password manager), before you rely on any signer.</li>
