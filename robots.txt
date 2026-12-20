@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://pennyops.github.io/sitemap.xml
