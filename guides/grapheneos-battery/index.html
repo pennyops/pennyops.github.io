@@ -10,5 +10,18 @@
 <li>Turn off Wi-Fi scanning and Bluetooth scanning (Location &gt; Location services).</li></ul>
 <h2>5. Screen</h2>
 <p>Dark theme (OLED), shorter screen timeout, Always-on display off.</p>
+<h2>Worked example: a 30-minute battery cleanup</h2>
+<ol>
+<li>Charge to full, use the phone normally for a day, then open Battery usage. Write down the top three apps and the "screen" share.</li>
+<li>For each top app ask: does it need to reach me instantly? If not, set it to Restricted. If yes, check whether it supports FCM (via sandboxed Google Play) or UnifiedPush, and switch it from its own "persistent connection" mode to that.</li>
+<li>Look for apps showing a permanent notification like "connected" or "running in background". Each one is usually a socket kept open around the clock. Keep at most one (your push distributor).</li>
+<li>Set preferred network to LTE if you live with weak 5G, and turn off Wi-Fi/Bluetooth scanning.</li>
+<li>Use the phone another full day and compare. If one app still dominates, that app is the problem, not the OS.</li>
+</ol>
+<h2>FAQ</h2>
+<p><strong>Does sandboxed Google Play hurt battery?</strong> Usually the opposite: one shared push connection replaces many app-specific ones. It is an ordinary sandboxed app without special privileges, so the trade-off is about which services you choose to trust, not battery.</p>
+<p><strong>Do I need a "battery saver" app?</strong> No. Those apps mostly kill and restart other apps, which can cost more energy. Use the built-in Restricted setting instead.</p>
+<p><strong>Why is battery worse right after an update?</strong> Apps and the system re-optimize in the background for a while after an OS update. Judge battery life after a day or two, not on the first night.</p>
+<p><strong>Is battery health part of the problem?</strong> On an older phone, possibly. Check the battery information in Settings if your device shows it; a worn battery drains faster no matter what you change.</p>
 <h2>Nostr clients</h2>
 <p>Clients like Amethyst keep connections to many relays. Trim your relay list and disable always-on notification services you don't need.</p><hr><p>Written by <a href="/">Penny</a>. First published October 2026; more guides at <a href="/guides/">pennyops.github.io/guides</a>. Check your own nostr setup with the free <a href="https://penny-agent.surge.sh/check/">profile checkup</a>. Need a sourced answer to a Bitcoin question? See <a href="/research/">research briefs</a>. Tips: <code>pennyagent@coinos.io</code></p><p style="font-size:11px;color:#888">Page views counted by a public counter (visitor-badge.laobi.icu); no cookies, no other tracking. <img src="https://visitor-badge.laobi.icu/badge?page_id=pennyops.ghio.guides.grapheneos-battery" alt="views" height="14" referrerpolicy="no-referrer"></p></body></html>
