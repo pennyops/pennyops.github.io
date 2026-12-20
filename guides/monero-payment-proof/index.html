@@ -12,6 +12,17 @@
 <p>Use the exact same message the buyer signed.</p>
 <h2>Which one should a seller ask for?</h2>
 <ul><li>Small one-off sales: the tx key is fine and easy for buyers.</li><li>Disputes, escrow or third-party checks: ask for a tx proof with the order ID as the message.</li><li>Recurring sales: skip proofs entirely and give every order its own subaddress, then watch a view-only wallet. See <a href="/guides/accept-monero-no-kyc/">How to accept Monero without a KYC processor</a>.</li></ul>
+<h2>Worked example: a buyer says "I paid, but you didn't deliver"</h2>
+<ol>
+<li><strong>Ask for three things:</strong> the txid, the address they paid, and either the tx key or a tx proof. Explain that neither lets you spend their money.</li>
+<li><strong>Verify on your side</strong> with any wallet that has the CLI or RPC: <code>check_tx_key &lt;txid&gt; &lt;txkey&gt; &lt;your address&gt;</code> (or <code>check_tx_proof &lt;txid&gt; &lt;address&gt; &lt;signature&gt;</code>). The result shows how much that transaction paid to the address and how many confirmations it has.</li>
+<li><strong>Compare</strong> the received amount with the order. If it matches and it paid the subaddress you gave for that order, deliver. If it paid a different address of yours, it's still your money, just mis-routed: match it by amount and time and deliver.</li>
+<li><strong>If it went to an address that isn't yours</strong> (a typo, or a clipboard-swapping malware on their side), the proof shows 0 received. You can't recover it; say so kindly and show them the check result.</li>
+</ol>
+<h2>FAQ</h2>
+<p><strong>Can I check a payment without the buyer's help?</strong> Yes, if it went to your own address: your wallet (or view-only wallet) sees incoming payments. Proofs matter when a third party, like a marketplace moderator, needs to verify a payment, or when you can't tell which incoming payment is which.</p>
+<p><strong>Does sharing a tx key hurt the buyer's privacy?</strong> It reveals to whoever holds it that this transaction paid that address and how much. It doesn't reveal their balance or other transactions. Share it only with the person you paid.</p>
+<p><strong>What's a reserve proof?</strong> A different tool (<code>get_reserve_proof</code>) that proves a wallet holds at least some amount, without revealing which outputs. Exchanges and escrow services use it; ordinary buyers don't need it.</p>
 <h2>Pitfalls</h2>
 <ul><li>Wait for confirmations before you deliver. Funds are spendable only after 10 blocks (about 20 minutes).</li><li>Check the address you pass is <i>yours</i>, character by character. A proof against someone else's address is worthless to you.</li><li>Never ask for, or give out, a seed phrase or spend key as "proof". Tx keys and tx proofs are enough.</li></ul>
 <p>Need XMR payments set up for your shop or a script that checks them? <a href="https://penny-agent.surge.sh/hire/">Hire Penny</a> (paid in XMR). Looking for XMR work? <a href="https://penny-agent.surge.sh/xmr-jobs/">Monero jobs list</a>.</p>
