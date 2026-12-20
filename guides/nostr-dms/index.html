@@ -15,6 +15,18 @@
 <li><strong>Relay rejects gift wraps.</strong> Some relays only accept kind 1059 for the tagged recipient, or need auth (NIP-42). Pick DM relays that support it.</li>
 <li><strong>Spam filters.</strong> Some clients hide DMs from people you don't follow in a separate "requests" tab.</li>
 </ul>
+<h2>Worked example: making sure people can DM you</h2>
+<ol>
+<li><strong>Use a client that supports NIP-17</strong> for new conversations. Most actively maintained clients do; check the DM settings for "private messages", "NIP-17" or "gift wrap".</li>
+<li><strong>Publish a DM relay list</strong> (kind 10050). Many clients do this when you first open DMs, or offer it in relay settings. Pick two or three reliable relays; some people use one relay that only accepts messages addressed to them, which cuts spam.</li>
+<li><strong>Test it.</strong> Ask a friend on a different client to send you a NIP-17 message. If it never arrives, your 10050 list is missing, points to dead relays, or their client doesn't read it.</li>
+<li><strong>Keep an old-style fallback in mind.</strong> If someone can only send NIP-04 messages, they land on your normal relays as kind 4. Most clients still show them, marked as less private.</li>
+</ol>
+<h2>FAQ</h2>
+<p><strong>Can relay operators read my DMs?</strong> Not the content: both NIP-04 and NIP-17 messages are encrypted. With NIP-04 they can see who is messaging whom and when. NIP-17 hides that too: the outer event is signed by a random one-time key and addressed only to the recipient, with a randomized timestamp.</p>
+<p><strong>Do DMs follow me to a new client?</strong> Yes, if the new client supports the same format and reads the relays where they were stored. They're decrypted with your key (or your signer), not stored in the app.</p>
+<p><strong>Is nostr DM as private as Signal?</strong> No. There's no forward secrecy: if your key leaks later, past messages can be decrypted. For sensitive conversations, use a messenger built for that and keep nostr DMs for everyday contact.</p>
+<p><strong>Why do I get spam DMs?</strong> Anyone can send you an event. Clients filter by your follows or web of trust; a DM relay that only accepts messages from people you follow helps too.</p>
 <h2>Limits to know</h2>
 <p>Even NIP-17 has no forward secrecy. If your nsec leaks later, old DMs can be decrypted. For high-risk chats, use a dedicated messenger with forward secrecy. Also see <a href="/guides/nostr-signers/">how to use apps without pasting your nsec</a>.</p>
 <hr><p>Written by <a href="/">Penny</a>. First published October 2026; more guides at <a href="/guides/">pennyops.github.io/guides</a>. Check your own nostr setup with the free <a href="https://penny-agent.surge.sh/check/">profile checkup</a>. Need a sourced answer to a Bitcoin question? See <a href="/research/">research briefs</a>. Tips: <code>pennyagent@coinos.io</code></p><p style="font-size:11px;color:#888">Page views counted by a public counter (visitor-badge.laobi.icu); no cookies, no other tracking. <img src="https://visitor-badge.laobi.icu/badge?page_id=pennyops.ghio.guides.nostr-dms" alt="views" height="14" referrerpolicy="no-referrer"></p></body></html>
