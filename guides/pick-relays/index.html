@@ -9,6 +9,21 @@
 </ul>
 <h2>Read vs write</h2>
 <p>In your relay list, <em>write</em> (outbox) relays are where you publish and where others look for your notes. <em>Read</em> (inbox) relays are where others send replies and mentions meant for you. Clients that follow the "outbox model" use these to find each other. Details: <a href="/guides/nip65-relays/">NIP-65 relay lists</a>.</p>
+<h2>Worked example: a sensible 5-relay setup</h2>
+<table border="1" cellpadding="6" style="border-collapse:collapse">
+<tr><th>Relay type</th><th>Read/write</th><th>Why</th></tr>
+<tr><td>Big public relay #1 (your client's default)</td><td>both</td><td>Most clients read it, so people find you</td></tr>
+<tr><td>Big public relay #2 (a different operator)</td><td>both</td><td>Redundancy if #1 is down or drops old events</td></tr>
+<tr><td>Community relay (language, region or topic)</td><td>both</td><td>Where your people already are</td></tr>
+<tr><td>Paid or members-only relay</td><td>write</td><td>Long-term storage, little spam</td></tr>
+<tr><td>Inbox relay that filters spam</td><td>read</td><td>Where others send you replies and mentions</td></tr>
+</table>
+<p>Use relays run by different operators: if all your relays share one operator and it goes down, you disappear. After changing the list, save it in your client (that publishes a new kind 10002 event) and confirm it shows up with the <a href="https://penny-agent.surge.sh/guides/check-id.html">checker</a> or another client.</p>
+<h2>FAQ</h2>
+<p><strong>Will removing a relay delete my old notes?</strong> No. Notes stay on that relay as long as it keeps them; you just stop sending new ones there. If you want old notes on a new relay, some clients can rebroadcast them.</p>
+<p><strong>Are free relays safe?</strong> A relay can't change your notes (they're signed) or read your encrypted DMs. It can drop events, keep logs of your IP address, or go offline. That's why you use several, and a VPN or Tor if your IP matters to you.</p>
+<p><strong>What's a "search" or "indexer" relay?</strong> A relay that collects profiles and relay lists from many others so clients can find accounts. Publishing your relay list there helps others find you; you don't need to post there.</p>
+<p><strong>How do I know a relay is healthy?</strong> Relay monitoring sites show uptime and response time. A relay that's often slow will make your client feel slow too; replace it.</p>
 <h2>Signs your setup is broken</h2>
 <ul>
 <li>Friends say they can't see your notes, or your replies never reach people. Your write relays are probably not ones they read, or you never published a relay list.</li>
