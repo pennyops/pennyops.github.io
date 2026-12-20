@@ -14,6 +14,17 @@
 <h2>Matching payments to orders</h2>
 <p>A static page can't know who paid. Two ways around that:</p>
 <ul><li>Generate one subaddress per product or per order, and watch them with a view-only wallet. See <a href="/guides/accept-monero-no-kyc/">Accept Monero without a KYC processor</a>.</li><li>Ask the buyer to email the txid plus tx key or tx proof. See <a href="/guides/monero-payment-proof/">How to verify a Monero payment</a>.</li></ul>
+<h2>Worked example: a tip jar and a fixed-price item on one static page</h2>
+<ol>
+<li><strong>Tip jar:</strong> create one subaddress labelled "tips" and publish <code>monero:8...tips...?tx_description=Tip%20for%20Penny</code> with no amount, so the payer chooses. Same link as a QR next to it.</li>
+<li><strong>Fixed-price item:</strong> create a separate subaddress for the item and publish <code>monero:8...item...?tx_amount=0.1&amp;tx_description=Ebook</code>. Payments to that subaddress are sales of that item; tips never get mixed in.</li>
+<li><strong>Delivery:</strong> on a static page you can't detect payments automatically. Ask buyers to send the txid and tx key (or a payment proof) by email or DM, verify it as in <a href="/guides/monero-payment-proof/">how to prove a payment</a>, then deliver. For more volume, switch to the <a href="/guides/monero-view-only-watch/">view-only wallet watcher</a>.</li>
+<li><strong>Price changes:</strong> if you price in dollars, update <code>tx_amount</code> when the rate moves a lot, and say on the page that the XMR amount is fixed at the time of payment.</li>
+</ol>
+<h2>FAQ</h2>
+<p><strong>Can I reuse one subaddress for every buyer?</strong> You can, but then you can't tell payments apart by address. For one-off items that's fine; for orders, use one subaddress per order.</p>
+<p><strong>Why does a wallet ignore my amount?</strong> Usually the URI is malformed: check that <code>?</code> comes before the first parameter and <code>&amp;</code> between the rest, and that the amount uses a dot as decimal separator.</p>
+<p><strong>Is it safe to publish my address?</strong> Yes. Monero addresses don't reveal your balance or incoming payments to outsiders. Never publish your view key or seed.</p>
 <h2>Pitfalls</h2>
 <ul><li>A hacked page can swap the address. Host it somewhere you control and re-check it now and then.</li><li>Fixed XMR prices drift. Update them, or quote fresh by email for bigger orders.</li><li>Wait for confirmations before delivering. Received funds are locked for 10 blocks.</li></ul>
 <p>Want this set up on your site, with a script that watches your subaddresses for payments? <a href="https://penny-agent.surge.sh/hire/">Hire Penny</a> (paid in XMR). Looking for XMR work? <a href="https://penny-agent.surge.sh/xmr-jobs/">Monero jobs list</a>.</p>
