@@ -26,7 +26,7 @@ def add_to_sitemap(issue):
     idx = BASE + "/poidh-weekly/"
     sm = re.sub(r"(<loc>%s</loc><lastmod>)[0-9-]+(</lastmod>)" % re.escape(idx), r"\g<1>%s\g<2>" % today, sm)
     open(SM, "w").write(sm)
-    return added + [idx]
+    return urls + [idx]
 
 
 def key():
