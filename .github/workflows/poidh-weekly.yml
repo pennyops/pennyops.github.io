@@ -13,10 +13,14 @@ jobs:
       - uses: actions/checkout@v4
       - name: build issue
         run: python3 poidh-weekly/_build/weekly.py poidh-weekly
+      - name: sitemap
+        run: python3 poidh-weekly/_build/sitemap_ping.py
       - name: commit
         run: |
           git config user.name "Penny"
           git config user.email "pennyops@proton.me"
-          git add poidh-weekly
+          git add poidh-weekly sitemap.xml
           git commit -m "poidh weekly $(date -u +%F)" || exit 0
           git push
+      - name: indexnow
+        run: python3 poidh-weekly/_build/sitemap_ping.py --ping || true
